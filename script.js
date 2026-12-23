@@ -196,21 +196,21 @@ const TRANSLATIONS = {
       desc: 'يقود كينج فارما نخبة من القامات العلمية والإدارية ذات السجل الحافل في الرقابة الدوائية، وإدارة الأعمال، والتكنولوجيا الصيدلانية.',
       members: [
         {
-          initials: 'WN',
+          photo: 'assets/team-waddah.png',
           name: 'د. وضاح محمد نور',
           role: 'الرئيس التنفيذي (CEO)',
           bio: 'صيدلي، ماجستير إدارة الأعمال (MBA) تخصص تسويق، وماجستير في التكنولوجيا الصيدلانية مع خبرة واسعة في الشؤون التنظيمية.',
           quote: '“نحو بناء إمبراطورية من الإنجاز والربح: حافظ على التزاماتك، وواكب التطورات باستمرار، وأحط نفسك بفريق عمل مخلص ومجتهد.”'
         },
         {
-          initials: 'FH',
+          photo: 'assets/team-faroug.png',
           name: 'الفريق فاروق حسن',
           role: 'رئيس مجلس الإدارة',
           bio: 'مدير أعمال أول، ماجستير إدارة الأعمال (MBA) تخصص إدارة وقيادة، بخبرة تمتد إلى 38 عاماً في مجال الإدارة.',
           quote: '“درّب نفسك على تحمّل الأيام الصعبة والتأقلم معها، فهذه الأيام هي التي تصنع التغيير الحقيقي في حياتك.”'
         },
         {
-          initials: 'SE',
+          photo: 'assets/team-suad.png',
           name: 'أ.د. سعاد الكارب',
           role: 'المدير الفني والتقني',
           bio: 'صيدلانية استشارية، دكتوراه في العلوم الصيدلانية، عميدة كلية الصيدلة بجامعة العلوم الطبية والتكنولوجيا (UMST)، والأمينة العامة السابقة للمجلس القومي للأدوية والسموم (NMPB) والمديرة السابقة للصندوق القومي للإمدادات الطبية (NMSF).',
@@ -467,21 +467,21 @@ const TRANSLATIONS = {
       desc: 'Guided by distinguished leaders in regulatory affairs, pharmaceutical technology, and executive administration.',
       members: [
         {
-          initials: 'WN',
+          photo: 'assets/team-waddah.png',
           name: 'Dr. Waddah Mohamed Nour',
           role: 'Chief Executive Officer (CEO)',
           bio: 'Pharmacist, MBA specialised in marketing, MSc of pharmaceutical technology with extensive regulatory affairs experience.',
           quote: '“Towards seeking an earnings empire, save your commitments, keep yourself updated and surround yourself with a trust-hard worker team.”'
         },
         {
-          initials: 'FH',
+          photo: 'assets/team-faroug.png',
           name: 'General Faroug Hassan',
           role: 'Head of the Board',
           bio: 'Senior Business Manager, MBA specialised in management and leadership, with 38 years of experience in administration.',
           quote: '“Train yourself to tolerate the hard days and to cope with them, as these days will change your life.”'
         },
         {
-          initials: 'SE',
+          photo: 'assets/team-suad.png',
           name: 'Professor Suad Elkarib',
           role: 'Technical Director',
           bio: 'Consultant Pharmacist, PhD in pharmaceuticals, Dean of Pharmacy College UMST, former Head of National Medicines and Poisons Board (NMPB) and Head of National Medical Supplies Fund (NMSF).',
@@ -710,15 +710,15 @@ function renderLanguage(lang) {
   if (teamContainer) {
     teamContainer.innerHTML = t.team.members.map(m => `
       <article class="team-card">
-        <div class="team-header">
-          <div class="team-monogram" aria-hidden="true">${m.initials}</div>
-          <div>
-            <h3 class="team-name">${m.name}</h3>
-            <div class="team-role">${m.role}</div>
-          </div>
+        <div class="team-portrait">
+          <img src="${m.photo}" alt="${m.name} — ${m.role}" />
         </div>
-        <p class="team-bio">${m.bio}</p>
-        <blockquote class="team-quote">${m.quote}</blockquote>
+        <div class="team-card-body">
+          <h3 class="team-name">${m.name}</h3>
+          <div class="team-role">${m.role}</div>
+          <p class="team-bio">${m.bio}</p>
+          <blockquote class="team-quote">${m.quote}</blockquote>
+        </div>
       </article>
     `).join('');
   }
